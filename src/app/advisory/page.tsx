@@ -8,9 +8,12 @@ import AnimateIn from "@/components/ui/AnimateIn";
 import CTABanner from "@/components/layout/CTABanner";
 
 export const metadata: Metadata = {
-    title: "Advisory Services | Even Academy",
+    title: "Gender Lens Workforce Advisory & Consulting | Even Academy",
     description:
-        "Evidence-based consulting backed by field research and 2,500+ training hours. Gender lens workforce assessments, mobility diagnostics, curriculum co-design and more.",
+        "Evidence-based consulting backed by 2,500+ training hours. We audit hiring practices, mobility Diagnostics, and co-design gender-inclusive workforce programs.",
+    alternates: {
+        canonical: "/advisory",
+    }
 };
 
 const INK = "#0D0F1C";

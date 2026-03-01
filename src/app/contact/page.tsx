@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
 
 export const metadata: Metadata = {
-    title: "Contact Even Academy | Partner With Us",
+    title: "Contact Even Academy | Hiring & Program Partnerships",
     description:
-        "Reach out to Even Academy for hiring partnerships, advisory work, research commissions, or funding opportunities. We respond within 48 hours.",
+        "Connect for hiring partnerships, advisory work, research commissions, or funding opportunities. Join our mission. We respond to all inquiries within 48h.",
+    alternates: {
+        canonical: "/contact",
+    }
 };
 
 export default function ContactPage() {

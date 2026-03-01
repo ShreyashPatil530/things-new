@@ -20,19 +20,26 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Even Academy | Women's Workforce Training India",
+    default: "Even Academy | Women's Workforce Training & Mobility India",
     template: "%s | Even Academy",
   },
   description:
-    "Even Academy trains women for mobility, EV, platform economy, and AI roles in India. 2,500+ trained. 72% placement rate. Mobilizing women for the future of work.",
+    "Even Academy trains Indian women for mobility, EV manufacturing, and platform economy roles. 2,500+ graduates with a 72% placement rate. Mobilizing the future.",
   keywords: ["women workforce training", "mobility training India", "EV training women", "women employment India", "gender inclusive workforce"],
   metadataBase: new URL("https://evenacademy.in"),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     siteName: "Even Academy",
     images: [{ url: "/images/og-image.jpg", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Even Academy | Women's Workforce Training India",
+    description: "Empowering women with mobility, tech, and workforce readiness skills for India's growing economy.",
+  },
 };
 
 export default function RootLayout({

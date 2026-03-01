@@ -4,9 +4,12 @@ import { ArrowRight, Bike, Shield, Zap, Briefcase, Users, Search, GraduationCap,
 import AnimateIn from "@/components/ui/AnimateIn";
 
 export const metadata: Metadata = {
-    title: "About | Even Academy",
+    title: "About Our Mission & Women's Workforce | Even Academy",
     description:
-        "Even Academy runs India's most comprehensive women's workforce development program — combining mobility access, future skills, and institutional partnerships to create real pathways into real jobs.",
+        "India's leading women's workforce program. We combine mobility, future skills, and industry partnerships to create real career pathways. 2,500+ women trained.",
+    alternates: {
+        canonical: "/about",
+    }
 };
 
 const INK = "#0D0F1C";

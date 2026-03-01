@@ -14,9 +14,12 @@ import AnimateIn from "@/components/ui/AnimateIn";
 import CTABanner from "@/components/layout/CTABanner";
 
 export const metadata: Metadata = {
-    title: "Our Impact | Even Academy",
+    title: "Our Impact: Women's Workforce Outcomes | Even Academy",
     description:
-        "We track what matters — not just training completion, but real workforce outcomes. 2,500+ women trained, 72% placement rate, 1,800+ work transitions across India.",
+        "We track real workforce outcomes: 2,500+ women trained, 72% placement rate, and 1,800+ job transitions. Transparent, longitudinal data from across India.",
+    alternates: {
+        canonical: "/impact",
+    }
 };
 
 const INK = "#0D0F1C";

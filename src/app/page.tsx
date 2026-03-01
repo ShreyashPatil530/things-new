@@ -5,9 +5,12 @@ import CountUp from "@/components/ui/CountUp";
 import AnimateIn from "@/components/ui/AnimateIn";
 
 export const metadata: Metadata = {
-  title: "Even Academy | Women's Workforce Training India",
+  title: "Women's Workforce Accelerator India | Even Academy",
   description:
-    "Even Academy trains women in mobility, gig work, and green energy skills — creating pathways into India's fastest-growing sectors. 2,500+ trained. 72% placement rate.",
+    "Even Academy trains Indian women for mobility, EV manufacturing, and platform economy roles. 2,500+ trained, 72% placement rate. Accelerating gender parity.",
+  alternates: {
+    canonical: "/",
+  }
 };
 
 const INK = "#0D0F1C";
@@ -149,16 +152,20 @@ export default function Home() {
                 <div style={{ borderRadius: "20px", overflow: "hidden", height: "460px", position: "relative", background: OVERLAY, boxShadow: "0 24px 80px rgba(0,0,0,0.5)" }}>
                   <div style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", gap: "3px", background: "#0a0c18" }}>
                     {[
-                      { src: "/images/training-mobility.jpg", label: "Mobility Training" },
-                      { src: "/images/training-selfdefense.jpg", label: "Self-Defense Training" },
-                      { src: "/images/training-logistics.jpg", label: "Logistics Training" },
-                      { src: "/images/training-softskills.jpg", label: "Soft Skills Training" },
+                      { src: "/images/training-mobility.jpg", label: "Mobility Training", id: "mobility" },
+                      { src: "/images/training-logistics.jpg", label: "Platform Economy", id: "platform" },
+                      { src: "/images/training-selfdefense.jpg", label: "EV & Green Energy", id: "ev" },
+                      { src: "/images/training-softskills.jpg", label: "AI & Digital Tech", id: "ai" },
                     ].map((tile, i) => (
-                      <div key={i} style={{ position: "relative", overflow: "hidden" }}>
-                        <div style={{ position: "absolute", inset: 0, backgroundImage: `url('${tile.src}')`, backgroundSize: "cover", backgroundPosition: "center" }} />
-                        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(13,15,28,0.65) 0%, transparent 55%)" }} />
-                        <span style={{ position: "absolute", bottom: "10px", left: "10px", fontFamily: dm, fontSize: "10px", fontWeight: 700, color: "rgba(255,255,255,0.85)", textTransform: "uppercase", letterSpacing: "0.1em" }}>{tile.label}</span>
-                      </div>
+                      <Link key={i} href={`/programs#${tile.id}`} style={{ position: "relative", overflow: "hidden", cursor: "pointer" }}>
+                        <div
+                          role="img"
+                          aria-label={tile.label}
+                          style={{ position: "absolute", inset: 0, backgroundImage: `url('${tile.src}')`, backgroundSize: "cover", backgroundPosition: "center" }}
+                        />
+                        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(13,15,28,0.7) 0%, transparent 60%)" }} />
+                        <span style={{ position: "absolute", bottom: "12px", left: "12px", fontFamily: dm, fontSize: "10px", fontWeight: 700, color: WHITE, textTransform: "uppercase", letterSpacing: "0.12em" }}>{tile.label}</span>
+                      </Link>
                     ))}
                   </div>
                 </div>
