@@ -1,31 +1,25 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-interface CTABannerProps {
-    show?: boolean;
-}
-
-export default function CTABanner({ show = true }: CTABannerProps) {
-    if (!show) return null;
+export default function CTABanner() {
     return (
         <section className="cta-banner">
-            <div className="container" style={{ textAlign: "center" }}>
+            <div className="container" style={{ textAlign: "center", position: "relative", zIndex: 1 }}>
+                <span className="eyebrow" style={{ justifyContent: "center", display: "block" }}>GET INVOLVED</span>
                 <h2 style={{
-                    fontFamily: "Sora, sans-serif",
-                    fontWeight: 700,
-                    fontSize: "clamp(32px, 4vw, 48px)",
-                    color: "#ffffff",
-                    lineHeight: 1.15,
-                    marginBottom: "20px",
-                    letterSpacing: "-1px",
+                    fontFamily: "Sora, sans-serif", fontWeight: 700,
+                    fontSize: "clamp(28px, 4vw, 48px)",
+                    color: "#ffffff", lineHeight: 1.15,
+                    letterSpacing: "-1px", marginBottom: "16px",
                 }}>
                     Ready to build a gender-inclusive workforce?
                 </h2>
-                <p style={{ fontSize: "18px", color: "var(--slate)", marginBottom: "40px", maxWidth: "560px", margin: "0 auto 40px" }}>
-                    Partner with Even Academy to train, place, and retain women in India&apos;s fastest-growing sectors.
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "18px", color: "var(--slate)", marginBottom: "40px" }}>
+                    Partner with us to change what work looks like in India.
                 </p>
                 <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
                     <Link href="/contact" className="btn-primary">
-                        Partner With Us
+                        Partner With Us <ArrowRight size={16} />
                     </Link>
                     <Link href="/advisory#research" className="btn-ghost-white">
                         View Our Research

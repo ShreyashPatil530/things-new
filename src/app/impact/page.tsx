@@ -1,151 +1,204 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, TrendingUp, Users, MapPin, Briefcase, Clock, Star, Award, BarChart3 } from "lucide-react";
+import {
+    ArrowRight,
+    CheckCircle2,
+    Briefcase,
+    TrendingUp,
+    Clock,
+    Heart,
+    Star,
+    Quote,
+} from "lucide-react";
 import AnimateIn from "@/components/ui/AnimateIn";
-import CountUp from "@/components/ui/CountUp";
+import CTABanner from "@/components/layout/CTABanner";
 
 export const metadata: Metadata = {
     title: "Our Impact | Even Academy",
     description:
-        "Real outcomes: 2,500+ women trained, 72% placement rate, ₹12k–18k average salary. Stories, statistics, and employer testimonials from Even Academy graduates.",
+        "We track what matters — not just training completion, but real workforce outcomes. 2,500+ women trained, 72% placement rate, 1,800+ work transitions across India.",
 };
 
-/* ─── TOKENS ─── */
 const INK = "#0D0F1C";
 const AMBER = "#F5A623";
 const WHITE = "#ffffff";
 const SLATE = "#6B7280";
-const WARM = "#F9F7F4";
 const SURF = "#F4F4F0";
+const WARM = "#F9F7F4";
 const OVERLAY = "#1C1F2E";
-const MIST = "#E5E7EB";
+const MIST = "#D1D5DB";
 const sora = "Sora, 'Helvetica Neue', Arial, sans-serif";
 const dm = "'DM Sans', 'Helvetica Neue', Arial, sans-serif";
 
-/* ─── DATA ─── */
-const impactStats = [
-    { value: 2500, suffix: "+", label: "Women Trained", icon: <Users size={22} strokeWidth={1.5} /> },
-    { value: 1800, suffix: "+", label: "Work Transitions", icon: <TrendingUp size={22} strokeWidth={1.5} /> },
-    { value: 10, suffix: "+", label: "Cities Across India", icon: <MapPin size={22} strokeWidth={1.5} /> },
-    { value: 72, suffix: "%", label: "Placement Rate (6 mo.)", icon: <Briefcase size={22} strokeWidth={1.5} /> },
-    { value: 40, suffix: "+", label: "Employer Partners", icon: <Star size={22} strokeWidth={1.5} /> },
-    { value: 20, suffix: "%", label: "Higher Retention vs. Industry Avg", icon: <BarChart3 size={22} strokeWidth={1.5} /> },
-    { value: 6, suffix: " Months", label: "Post-Placement Support", icon: <Clock size={22} strokeWidth={1.5} /> },
-    { value: 85, suffix: "%", label: "Training Completion Rate", icon: <Award size={22} strokeWidth={1.5} /> },
+const stats = [
+    { value: "2,500+", label: "Women Trained Across 4 Verticals", highlight: true },
+    { value: "1,800+", label: "Work Transitions", highlight: false },
+    { value: "10+", label: "Cities Across India", highlight: false },
+    { value: "72%", label: "Placement Rate Within 6 Months", highlight: true },
+    { value: "40+", label: "Employer Partners", highlight: false },
+    { value: "20%", label: "Higher Retention vs. Industry Average", highlight: false },
+    { value: "6 Months", label: "Post-Placement Support", highlight: false },
+    { value: "₹12K–18K", label: "Average Starting Monthly Salary", highlight: false },
 ];
 
-const measurements = [
-    { num: "85%", title: "Training Completion", desc: "85% of enrolled women complete the full program, compared to an industry average of 60% for similar cohorts." },
-    { num: "72%", title: "Job Placement", desc: "Hired within 6 months of graduation. We track employer name, role, and starting salary for every graduate." },
-    { num: "3→12", title: "Long-Term Retention", desc: "We follow up at 3, 6, and 12 months. Over 70% of placed graduates are still employed at the 12-month mark." },
-    { num: "40%", title: "Income Growth", desc: "Average household income increases by 40% within one year of a graduate entering the workforce." },
-    { num: "89%", title: "Confidence & Mobility", desc: "Self-reported improvement in independence, confidence using public transport, and workplace navigation." },
-    { num: "4.2/5", title: "Employer Satisfaction", desc: "Average rating from our 40+ hiring partners when asked if they would hire another Even Academy graduate." },
+const measures = [
+    {
+        icon: <CheckCircle2 size={22} strokeWidth={1.5} />,
+        num: "01",
+        title: "Training Completion",
+        text: "Did she finish?",
+        highlight: "85% completion rate",
+    },
+    {
+        icon: <Briefcase size={22} strokeWidth={1.5} />,
+        num: "02",
+        title: "Job Placement",
+        text: "Hired within 6 months?",
+        highlight: "By whom? At what salary?",
+    },
+    {
+        icon: <Clock size={22} strokeWidth={1.5} />,
+        num: "03",
+        title: "Retention",
+        text: "Still working at 3, 6, 12 months?",
+        highlight: "70%+ with Even graduates",
+    },
+    {
+        icon: <TrendingUp size={22} strokeWidth={1.5} />,
+        num: "04",
+        title: "Income Growth",
+        text: "Has household income increased?",
+        highlight: "By how much?",
+    },
+    {
+        icon: <Heart size={22} strokeWidth={1.5} />,
+        num: "05",
+        title: "Confidence & Mobility",
+        text: "Self-reported changes in independence",
+        highlight: "Tracked at 3 & 6 months",
+    },
+    {
+        icon: <Star size={22} strokeWidth={1.5} />,
+        num: "06",
+        title: "Employer Feedback",
+        text: "Do hiring partners want more graduates?",
+        highlight: "Net Promoter tracked quarterly",
+    },
 ];
 
 const stories = [
     {
         name: "Vandana",
-        city: "Delhi",
-        program: "Mobility + Platform Economy",
-        before: "Garment factory worker — ₹8,000/month, 2-hour daily commute each way",
-        after: "Dark store associate at Zepto — ₹14,000/month, 20-minute commute by scooter",
+        role: "Mobility + Platform Economy Skills",
+        weeks: "8 weeks",
+        before: "Garment factory worker · ₹8,000/month · 2-hour commute",
+        after: "Dark store associate at Zepto · ₹14,000/month · 20-minute commute",
         quote: "I was scared of traffic. Now I ride to work every day. My husband respects that I earn more than I used to.",
-        color: "rgba(245,166,35,0.1)",
+        color: "rgba(245,166,35,0.12)",
+        accent: AMBER,
+        initial: "V",
     },
     {
         name: "Tanishka",
-        city: "Pune",
-        program: "EV & Green Energy",
-        before: "Unemployed, 12th pass, dependent on family income",
-        after: "Assembly line operator at Ola Electric — steady income, PF benefits",
+        role: "EV & Green Energy",
+        weeks: "10 weeks",
+        before: "Unemployed · 12th pass",
+        after: "Assembly line operator at Ola Electric",
         quote: "I never thought I could work with machines. Now I'm teaching my younger sister to think bigger.",
-        color: "rgba(99,102,241,0.08)",
+        color: "rgba(99,102,241,0.10)",
+        accent: "#818CF8",
+        initial: "T",
     },
     {
         name: "Priya",
-        city: "Bangalore",
-        program: "AI & Digital Tech",
-        before: "Home-based tailoring — ₹6,000/month, no career path",
-        after: "Remote customer support role — ₹12,000/month, working from home",
+        role: "AI & Digital Tech",
+        weeks: "6 weeks",
+        before: "Home-based tailoring · ₹6,000/month",
+        after: "Remote customer support · ₹12,000/month",
         quote: "I work from home now, but it's real work with real pay. My in-laws respect me more.",
-        color: "rgba(16,185,129,0.08)",
+        color: "rgba(34,197,94,0.08)",
+        accent: "#4ADE80",
+        initial: "P",
     },
 ];
 
 const testimonials = [
     {
         quote: "Even Academy doesn't just send us resumes. They send us job-ready candidates who stay.",
-        author: "HR Head",
-        company: "Zepto",
+        name: "HR Head",
+        org: "Zepto",
     },
     {
-        quote: "Their training is the only one that actually prepares women for factory work — not just technical skills, but the reality of being the only woman on the floor.",
-        author: "Operations Manager",
-        company: "Ola Electric",
+        quote: "Their training is the only one that actually prepares women for factory work — not just the technical part, but the reality of being the only woman on the floor.",
+        name: "Operations Manager",
+        org: "Ola Electric",
     },
     {
-        quote: "We tried hiring women directly. 80% quit within 3 months. With Even graduates, retention is over 70%. That's the difference proper training makes.",
-        author: "Logistics Partner",
-        company: "Flipkart",
+        quote: "We tried hiring women directly. 80% quit in 3 months. With Even graduates, retention is over 70%. That's the difference training makes.",
+        name: "Logistics Partner",
+        org: "Flipkart",
     },
 ];
 
 export default function ImpactPage() {
     return (
         <>
-            {/* ─── HERO ─── */}
-            <section style={{ background: INK, paddingTop: "152px", paddingBottom: "80px", position: "relative", overflow: "hidden" }}>
-                {/* Amber glow */}
-                <div style={{
-                    position: "absolute", top: "-100px", right: "-100px",
-                    width: "600px", height: "600px", borderRadius: "50%",
-                    background: "radial-gradient(circle, rgba(245,166,35,0.07) 0%, transparent 65%)",
-                    pointerEvents: "none",
-                }} />
-                <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 48px" }}>
+            {/* ══════════════════════════════════════════════════
+                SECTION 1 — HERO
+            ══════════════════════════════════════════════════ */}
+            <section style={{ background: INK, paddingTop: "140px", paddingBottom: "96px", position: "relative", overflow: "hidden" }}>
+                <div style={{ position: "absolute", top: 0, right: 0, width: "700px", height: "700px", borderRadius: "50%", background: "radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 65%)", pointerEvents: "none" }} />
+                <div style={{ position: "absolute", bottom: 0, left: "20%", width: "500px", height: "500px", borderRadius: "50%", background: "radial-gradient(circle, rgba(245,166,35,0.04) 0%, transparent 65%)", pointerEvents: "none" }} />
+
+                <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 48px", position: "relative", zIndex: 1 }}>
                     <AnimateIn>
-                        <p style={{ fontFamily: dm, fontWeight: 700, fontSize: "11px", letterSpacing: "0.14em", textTransform: "uppercase", color: AMBER, marginBottom: "16px" }}>
-                            OUR IMPACT
-                        </p>
-                        <h1 style={{
-                            fontFamily: sora, fontWeight: 800,
-                            fontSize: "clamp(44px, 5.5vw, 72px)", color: WHITE,
-                            lineHeight: 1.05, letterSpacing: "-2.5px", marginBottom: "24px",
-                            maxWidth: "700px",
-                        }}>
-                            Real Women.<br />Real Work.<br /><span style={{ color: AMBER }}>Real Change.</span>
+                        <span className="eyebrow">OUR IMPACT</span>
+                        <h1 style={{ fontFamily: sora, fontWeight: 800, fontSize: "clamp(36px, 5vw, 64px)", color: WHITE, lineHeight: 1.06, letterSpacing: "-2px", marginBottom: "24px", maxWidth: "780px" }}>
+                            We Track What{" "}
+                            <span style={{ color: AMBER }}>Matters.</span>
                         </h1>
-                        <p style={{ fontFamily: dm, fontSize: "19px", color: "rgba(255,255,255,0.6)", lineHeight: 1.78, maxWidth: "560px" }}>
-                            We track what matters — not just training completion, but workforce outcomes across 6 and 12 months.
+                        <p style={{ fontFamily: dm, fontSize: "19px", color: "rgba(255,255,255,0.62)", lineHeight: 1.75, maxWidth: "580px" }}>
+                            Not just training completion — real workforce outcomes. Every graduate tracked at 3, 6, and 12 months.
                         </p>
                     </AnimateIn>
                 </div>
             </section>
 
-            {/* ─── 8 STATS GRID ─── */}
-            <section style={{ background: OVERLAY, padding: "72px 0", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+            {/* ══════════════════════════════════════════════════
+                SECTION 2 — BY THE NUMBERS (8 stat cards)
+            ══════════════════════════════════════════════════ */}
+            <section style={{ background: WARM, padding: "96px 0" }}>
                 <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 48px" }}>
+                    <AnimateIn>
+                        <div style={{ textAlign: "center", marginBottom: "64px" }}>
+                            <span className="eyebrow" style={{ display: "block", textAlign: "center" }}>BY THE NUMBERS</span>
+                            <h2 style={{ fontFamily: sora, fontWeight: 700, fontSize: "clamp(28px, 3.5vw, 44px)", color: INK, letterSpacing: "-1px", lineHeight: 1.15 }}>
+                                The Numbers That Count
+                            </h2>
+                        </div>
+                    </AnimateIn>
+
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px" }}>
-                        {impactStats.map((s, i) => (
-                            <AnimateIn key={i} delay={i * 55}>
+                        {stats.map((s, i) => (
+                            <AnimateIn key={i} delay={i * 60}>
                                 <div style={{
-                                    background: "rgba(255,255,255,0.04)",
-                                    border: "1px solid rgba(255,255,255,0.07)",
-                                    borderTop: `3px solid ${AMBER}`,
-                                    borderRadius: "14px",
-                                    padding: "28px 20px",
-                                    textAlign: "center",
+                                    background: s.highlight ? INK : WHITE,
+                                    borderRadius: "18px",
+                                    padding: "32px 24px",
+                                    border: s.highlight ? `2px solid ${AMBER}` : `1px solid ${MIST}`,
+                                    boxShadow: s.highlight ? `0 0 0 5px rgba(245,166,35,0.08), 0 8px 32px rgba(0,0,0,0.12)` : "0 1px 4px rgba(0,0,0,0.04)",
+                                    height: "100%",
+                                    boxSizing: "border-box" as const,
+                                    display: "flex",
+                                    flexDirection: "column" as const,
+                                    gap: "10px",
                                 }}>
-                                    <div style={{ color: AMBER, display: "flex", justifyContent: "center", marginBottom: "14px", opacity: 0.7 }}>
-                                        {s.icon}
+                                    <div style={{ fontFamily: sora, fontWeight: 800, fontSize: "clamp(26px, 3vw, 38px)", color: AMBER, lineHeight: 1 }}>
+                                        {s.value}
                                     </div>
-                                    <div style={{ fontFamily: sora, fontWeight: 800, fontSize: "42px", color: AMBER, lineHeight: 1, marginBottom: "8px" }}>
-                                        <CountUp end={s.value} prefix={s.value === 12 ? "₹" : ""} suffix={s.suffix} />
-                                    </div>
-                                    <p style={{ fontFamily: dm, fontSize: "12px", color: "rgba(255,255,255,0.5)", fontWeight: 500, lineHeight: 1.5 }}>
+                                    <div style={{ fontFamily: dm, fontSize: "14px", color: s.highlight ? "rgba(255,255,255,0.6)" : SLATE, lineHeight: 1.5 }}>
                                         {s.label}
-                                    </p>
+                                    </div>
                                 </div>
                             </AnimateIn>
                         ))}
@@ -153,42 +206,46 @@ export default function ImpactPage() {
                 </div>
             </section>
 
-            {/* ─── HOW WE MEASURE ─── */}
-            <section style={{ background: WARM, padding: "80px 0" }}>
+            {/* ══════════════════════════════════════════════════
+                SECTION 3 — HOW WE MEASURE
+            ══════════════════════════════════════════════════ */}
+            <section style={{ background: INK, padding: "96px 0" }}>
                 <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 48px" }}>
                     <AnimateIn>
-                        <div style={{ textAlign: "center", marginBottom: "56px" }}>
-                            <p style={{ fontFamily: dm, fontWeight: 700, fontSize: "11px", letterSpacing: "0.14em", textTransform: "uppercase", color: AMBER, marginBottom: "14px" }}>
-                                MEASUREMENT FRAMEWORK
-                            </p>
-                            <h2 style={{ fontFamily: sora, fontWeight: 700, fontSize: "clamp(28px, 3.5vw, 44px)", color: INK, letterSpacing: "-1px" }}>
+                        <div style={{ textAlign: "center", marginBottom: "64px" }}>
+                            <span className="eyebrow" style={{ display: "block", textAlign: "center" }}>METHODOLOGY</span>
+                            <h2 style={{ fontFamily: sora, fontWeight: 700, fontSize: "clamp(28px, 3.5vw, 44px)", color: WHITE, letterSpacing: "-1px", lineHeight: 1.15 }}>
                                 How We Measure Impact
                             </h2>
-                            <p style={{ fontFamily: dm, fontSize: "16px", color: SLATE, marginTop: "16px", lineHeight: 1.7, maxWidth: "560px", margin: "16px auto 0" }}>
-                                We measure outcomes at every stage — from the day she walks in to one year after placement.
+                            <p style={{ fontFamily: dm, fontSize: "17px", color: "rgba(255,255,255,0.5)", marginTop: "14px", maxWidth: "520px", margin: "14px auto 0", lineHeight: 1.7 }}>
+                                Six metrics, tracked longitudinally. Transparent data, no cherry-picking.
                             </p>
                         </div>
                     </AnimateIn>
+
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px" }}>
-                        {measurements.map((m, i) => (
+                        {measures.map((m, i) => (
                             <AnimateIn key={i} delay={i * 70}>
                                 <div style={{
-                                    background: WHITE,
-                                    border: `1px solid ${MIST}`,
+                                    background: OVERLAY,
                                     borderRadius: "16px",
-                                    padding: "32px 28px",
+                                    padding: "32px",
+                                    border: "1px solid rgba(255,255,255,0.06)",
                                     height: "100%",
-                                    boxShadow: "0 1px 4px rgba(0,0,0,0.04), 0 4px 20px rgba(0,0,0,0.04)",
+                                    boxSizing: "border-box" as const,
+                                    position: "relative" as const,
+                                    overflow: "hidden",
                                 }}>
-                                    <div style={{ fontFamily: sora, fontWeight: 800, fontSize: "48px", color: AMBER, lineHeight: 1, marginBottom: "14px" }}>
+                                    {/* Number watermark */}
+                                    <div style={{ position: "absolute", top: "12px", right: "16px", fontFamily: sora, fontWeight: 900, fontSize: "52px", color: "rgba(245,166,35,0.06)", lineHeight: 1, userSelect: "none" as const }}>
                                         {m.num}
                                     </div>
-                                    <h4 style={{ fontFamily: sora, fontWeight: 700, fontSize: "17px", color: INK, marginBottom: "10px" }}>
-                                        {m.title}
-                                    </h4>
-                                    <p style={{ fontFamily: dm, fontSize: "14px", color: SLATE, lineHeight: 1.75 }}>
-                                        {m.desc}
-                                    </p>
+                                    <div style={{ width: "48px", height: "48px", borderRadius: "12px", background: "rgba(245,166,35,0.12)", display: "flex", alignItems: "center", justifyContent: "center", color: AMBER, marginBottom: "20px" }}>
+                                        {m.icon}
+                                    </div>
+                                    <h3 style={{ fontFamily: sora, fontWeight: 700, fontSize: "18px", color: WHITE, marginBottom: "8px" }}>{m.title}</h3>
+                                    <p style={{ fontFamily: dm, fontSize: "15px", color: "rgba(255,255,255,0.55)", lineHeight: 1.65, marginBottom: "14px" }}>{m.text}</p>
+                                    <div style={{ fontFamily: dm, fontWeight: 600, fontSize: "13px", color: AMBER }}>{m.highlight}</div>
                                 </div>
                             </AnimateIn>
                         ))}
@@ -196,72 +253,57 @@ export default function ImpactPage() {
                 </div>
             </section>
 
-            {/* ─── GRADUATE STORIES ─── */}
-            <section style={{ background: SURF, padding: "80px 0" }}>
+            {/* ══════════════════════════════════════════════════
+                SECTION 4 — STORIES FROM THE FIELD
+            ══════════════════════════════════════════════════ */}
+            <section style={{ background: SURF, padding: "96px 0" }}>
                 <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 48px" }}>
                     <AnimateIn>
-                        <div style={{ textAlign: "center", marginBottom: "56px" }}>
-                            <p style={{ fontFamily: dm, fontWeight: 700, fontSize: "11px", letterSpacing: "0.14em", textTransform: "uppercase", color: AMBER, marginBottom: "14px" }}>
-                                GRADUATE STORIES
-                            </p>
-                            <h2 style={{ fontFamily: sora, fontWeight: 700, fontSize: "clamp(28px, 3.5vw, 44px)", color: INK, letterSpacing: "-1px" }}>
+                        <div style={{ textAlign: "center", marginBottom: "64px" }}>
+                            <span className="eyebrow" style={{ display: "block", textAlign: "center" }}>STORIES</span>
+                            <h2 style={{ fontFamily: sora, fontWeight: 700, fontSize: "clamp(28px, 3.5vw, 44px)", color: INK, letterSpacing: "-1px", lineHeight: 1.15 }}>
                                 Stories from the Field
                             </h2>
                         </div>
                     </AnimateIn>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px" }}>
+
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px" }}>
                         {stories.map((s, i) => (
-                            <AnimateIn key={i} delay={i * 90}>
-                                <div style={{
-                                    background: WHITE,
-                                    border: `1px solid ${MIST}`,
-                                    borderRadius: "16px",
-                                    overflow: "hidden",
-                                    height: "100%",
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    boxShadow: "0 1px 4px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.05)",
-                                }}>
-                                    {/* Coloured top band */}
-                                    <div style={{ background: s.color, padding: "28px 28px 20px" }}>
-                                        <p style={{ fontFamily: dm, fontWeight: 700, fontSize: "10px", color: AMBER, textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: "8px" }}>
-                                            {s.program} — {s.city}
-                                        </p>
-                                        <h3 style={{ fontFamily: sora, fontWeight: 800, fontSize: "26px", color: INK, marginBottom: "0" }}>
-                                            {s.name}
-                                        </h3>
+                            <AnimateIn key={i} delay={i * 80}>
+                                <div style={{ background: WHITE, borderRadius: "20px", overflow: "hidden", border: `1px solid ${MIST}`, height: "100%", boxSizing: "border-box" as const, display: "flex", flexDirection: "column" as const, boxShadow: "0 2px 8px rgba(0,0,0,0.05)" }}>
+                                    {/* Photo area */}
+                                    <div style={{ height: "200px", background: s.color, position: "relative" as const, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                        {/* Avatar */}
+                                        <div style={{ width: "96px", height: "96px", borderRadius: "50%", background: INK, display: "flex", alignItems: "center", justifyContent: "center", border: `3px solid ${s.accent}`, boxShadow: `0 0 0 6px ${s.color}` }}>
+                                            <span style={{ fontFamily: sora, fontWeight: 800, fontSize: "40px", color: s.accent }}>{s.initial}</span>
+                                        </div>
+                                        {/* Training badge */}
+                                        <div style={{ position: "absolute", bottom: "14px", left: "14px", background: INK, borderRadius: "8px", padding: "6px 12px" }}>
+                                            <span style={{ fontFamily: dm, fontWeight: 600, fontSize: "11px", color: s.accent }}>{s.role}</span>
+                                            <span style={{ fontFamily: dm, fontSize: "11px", color: "rgba(255,255,255,0.4)", marginLeft: "6px" }}>· {s.weeks}</span>
+                                        </div>
                                     </div>
 
-                                    {/* Story content */}
-                                    <div style={{ padding: "24px 28px", flex: 1, display: "flex", flexDirection: "column" }}>
-                                        <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginBottom: "20px" }}>
-                                            <div>
-                                                <p style={{ fontFamily: dm, fontWeight: 700, fontSize: "10px", color: SLATE, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "6px" }}>
-                                                    BEFORE
-                                                </p>
-                                                <p style={{ fontFamily: dm, fontSize: "14px", color: SLATE, lineHeight: 1.7 }}>{s.before}</p>
+                                    {/* Content */}
+                                    <div style={{ padding: "28px", flex: 1, display: "flex", flexDirection: "column" as const }}>
+                                        <h3 style={{ fontFamily: sora, fontWeight: 800, fontSize: "22px", color: INK, marginBottom: "20px" }}>{s.name}</h3>
+
+                                        {/* Before / After */}
+                                        <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px", marginBottom: "20px" }}>
+                                            <div style={{ background: SURF, borderRadius: "10px", padding: "12px 14px" }}>
+                                                <div style={{ fontFamily: dm, fontWeight: 700, fontSize: "10px", color: SLATE, textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: "4px" }}>Before</div>
+                                                <p style={{ fontFamily: dm, fontSize: "13px", color: SLATE, lineHeight: 1.5 }}>{s.before}</p>
                                             </div>
-                                            <div style={{ borderLeft: `3px solid ${AMBER}`, paddingLeft: "14px" }}>
-                                                <p style={{ fontFamily: dm, fontWeight: 700, fontSize: "10px", color: AMBER, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "6px" }}>
-                                                    AFTER
-                                                </p>
-                                                <p style={{ fontFamily: dm, fontSize: "14px", color: INK, fontWeight: 600, lineHeight: 1.7 }}>{s.after}</p>
+                                            <div style={{ background: `rgba(245,166,35,0.07)`, borderRadius: "10px", padding: "12px 14px", border: `1px solid rgba(245,166,35,0.2)` }}>
+                                                <div style={{ fontFamily: dm, fontWeight: 700, fontSize: "10px", color: AMBER, textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: "4px" }}>After</div>
+                                                <p style={{ fontFamily: dm, fontSize: "13px", color: INK, lineHeight: 1.5, fontWeight: 500 }}>{s.after}</p>
                                             </div>
                                         </div>
 
                                         {/* Quote */}
-                                        <div style={{
-                                            marginTop: "auto",
-                                            background: SURF,
-                                            borderRadius: "10px",
-                                            padding: "16px 18px",
-                                        }}>
-                                            <p style={{
-                                                fontFamily: dm, fontStyle: "italic",
-                                                fontSize: "14px", color: INK, lineHeight: 1.75,
-                                            }}>
-                                                &ldquo;{s.quote}&rdquo;
-                                            </p>
+                                        <div style={{ flex: 1, borderTop: `1px solid ${MIST}`, paddingTop: "18px" }}>
+                                            <Quote size={16} style={{ color: AMBER, marginBottom: "8px" }} />
+                                            <p style={{ fontFamily: dm, fontSize: "14px", color: SLATE, lineHeight: 1.75, fontStyle: "italic" }}>{s.quote}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -271,90 +313,66 @@ export default function ImpactPage() {
                 </div>
             </section>
 
-            {/* ─── PARTNER TESTIMONIALS ─── */}
-            <section style={{ background: INK, padding: "80px 0" }}>
-                <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 48px" }}>
+            {/* ══════════════════════════════════════════════════
+                SECTION 5 — TESTIMONIALS
+            ══════════════════════════════════════════════════ */}
+            <section style={{ background: INK, padding: "96px 0", position: "relative", overflow: "hidden" }}>
+                <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", fontSize: "400px", fontFamily: sora, fontWeight: 900, color: "rgba(245,166,35,0.025)", lineHeight: 1, pointerEvents: "none", userSelect: "none" }}>&ldquo;</div>
+
+                <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 48px", position: "relative", zIndex: 1 }}>
                     <AnimateIn>
-                        <div style={{ textAlign: "center", marginBottom: "56px" }}>
-                            <p style={{ fontFamily: dm, fontWeight: 700, fontSize: "11px", letterSpacing: "0.14em", textTransform: "uppercase", color: AMBER, marginBottom: "14px" }}>
-                                PARTNER VOICES
-                            </p>
-                            <h2 style={{ fontFamily: sora, fontWeight: 700, fontSize: "clamp(28px, 3.5vw, 44px)", color: WHITE, letterSpacing: "-1px" }}>
+                        <div style={{ textAlign: "center", marginBottom: "64px" }}>
+                            <span className="eyebrow" style={{ display: "block", textAlign: "center" }}>PARTNER VOICES</span>
+                            <h2 style={{ fontFamily: sora, fontWeight: 700, fontSize: "clamp(28px, 3.5vw, 44px)", color: WHITE, letterSpacing: "-1px", lineHeight: 1.15 }}>
                                 What Our Partners Say
                             </h2>
                         </div>
                     </AnimateIn>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px" }}>
+
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px", marginBottom: "64px" }}>
                         {testimonials.map((t, i) => (
-                            <AnimateIn key={i} delay={i * 90}>
+                            <AnimateIn key={i} delay={i * 80}>
                                 <div style={{
                                     background: OVERLAY,
-                                    border: "1px solid rgba(255,255,255,0.06)",
-                                    borderRadius: "16px",
+                                    borderRadius: "20px",
                                     padding: "36px 32px",
+                                    border: "1px solid rgba(255,255,255,0.06)",
                                     height: "100%",
+                                    boxSizing: "border-box" as const,
                                     display: "flex",
-                                    flexDirection: "column",
-                                    boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+                                    flexDirection: "column" as const,
                                 }}>
-                                    <div style={{ fontFamily: sora, fontWeight: 800, fontSize: "72px", lineHeight: 0.7, color: AMBER, opacity: 0.25, marginBottom: "20px" }}>
-                                        &ldquo;
-                                    </div>
-                                    <p style={{ fontFamily: dm, fontSize: "16px", color: "rgba(255,255,255,0.78)", lineHeight: 1.78, marginBottom: "24px", flex: 1 }}>
+                                    {/* Big quote mark */}
+                                    <div style={{ fontFamily: sora, fontWeight: 900, fontSize: "64px", color: AMBER, lineHeight: 0.8, marginBottom: "20px", opacity: 0.5 }}>&ldquo;</div>
+
+                                    <p style={{ fontFamily: dm, fontSize: "16px", color: "rgba(255,255,255,0.80)", lineHeight: 1.8, flex: 1, fontStyle: "italic", marginBottom: "24px" }}>
                                         {t.quote}
                                     </p>
-                                    <div style={{ display: "flex", alignItems: "center", gap: "12px", paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-                                        <div style={{ width: "36px", height: "36px", borderRadius: "50%", background: "rgba(245,166,35,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                                            <span style={{ fontFamily: sora, fontWeight: 800, fontSize: "14px", color: AMBER }}>
-                                                {t.company.charAt(0)}
-                                            </span>
-                                        </div>
-                                        <div>
-                                            <p style={{ fontFamily: dm, fontWeight: 700, fontSize: "13px", color: WHITE }}>{t.author}</p>
-                                            <p style={{ fontFamily: dm, fontSize: "12px", color: AMBER }}>{t.company}</p>
-                                        </div>
+
+                                    <div style={{ paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                                        <div style={{ fontFamily: sora, fontWeight: 700, fontSize: "14px", color: WHITE }}>{t.name}</div>
+                                        <div style={{ fontFamily: dm, fontSize: "13px", color: AMBER, marginTop: "3px" }}>{t.org}</div>
                                     </div>
                                 </div>
                             </AnimateIn>
                         ))}
                     </div>
-                </div>
-            </section>
 
-            {/* ─── BOTTOM CTA ─── */}
-            <section style={{ background: AMBER, padding: "72px 0", textAlign: "center" }}>
-                <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 48px" }}>
-                    <AnimateIn>
-                        <p style={{ fontFamily: dm, fontWeight: 700, fontSize: "11px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(13,15,28,0.6)", marginBottom: "14px" }}>
-                            JOIN THE MOVEMENT
-                        </p>
-                        <h2 style={{ fontFamily: sora, fontWeight: 800, fontSize: "clamp(28px, 3.5vw, 48px)", color: INK, letterSpacing: "-1.5px", marginBottom: "16px" }}>
-                            Be Part of the Change
-                        </h2>
-                        <p style={{ fontFamily: dm, fontSize: "17px", color: "rgba(13,15,28,0.65)", marginBottom: "36px", maxWidth: "480px", margin: "0 auto 36px" }}>
-                            Hire our graduates, fund our programs, or partner on research. Every connection multiplies impact.
-                        </p>
-                        <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap" }}>
-                            <Link href="/advisory" style={{
-                                display: "inline-flex", alignItems: "center", gap: "8px",
-                                background: INK, color: WHITE, fontFamily: dm, fontWeight: 700,
-                                fontSize: "15px", padding: "13px 28px", borderRadius: "8px",
-                                textDecoration: "none", minHeight: "48px",
-                            }}>
+                    {/* CTAs */}
+                    <AnimateIn delay={100}>
+                        <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
+                            <Link href="/contact" className="btn-primary">
                                 Partner With Us <ArrowRight size={16} />
                             </Link>
-                            <Link href="/contact" style={{
-                                display: "inline-flex", alignItems: "center", gap: "8px",
-                                background: "rgba(13,15,28,0.12)", color: INK, fontFamily: dm, fontWeight: 600,
-                                fontSize: "15px", padding: "13px 28px", borderRadius: "8px",
-                                textDecoration: "none", border: "1.5px solid rgba(13,15,28,0.25)", minHeight: "48px",
-                            }}>
-                                Fund Our Work <ArrowRight size={16} />
+                            <Link href="/contact" className="btn-ghost-white">
+                                Fund Our Work
                             </Link>
                         </div>
                     </AnimateIn>
                 </div>
             </section>
+
+            <CTABanner />
         </>
     );
 }

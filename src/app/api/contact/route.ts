@@ -3,22 +3,22 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(req: NextRequest) {
     try {
         const body = await req.json();
-        const { name, email, organization, interest, message } = body;
+        const { name, email, org, interest, message } = body;
 
-        // Basic validation
+        // Basic validation server-side
         if (!name || !email || !interest || !message) {
             return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
         }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            return NextResponse.json({ error: "Invalid email" }, { status: 400 });
-        }
 
-        // In production, send via Resend or similar.
-        // Log for now.
-        console.log("Contact form submission:", { name, email, organization, interest, message, timestamp: new Date().toISOString() });
+        // ── In production, wire to Resend or SendGrid here ──
+        // import { Resend } from 'resend';
+        // const resend = new Resend(process.env.RESEND_API_KEY);
+        // await resend.emails.send({ from: 'noreply@evenacademy.in', to: 'info@evenacademy.in', ... });
 
-        return NextResponse.json({ success: true });
+        console.log("[Contact Form]", { name, email, org, interest, messageLength: message.length });
+
+        return NextResponse.json({ success: true }, { status: 200 });
     } catch {
-        return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+        return NextResponse.json({ error: "Internal error" }, { status: 500 });
     }
 }
